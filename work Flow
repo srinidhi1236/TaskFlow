@@ -1,0 +1,159 @@
+ TaskFlow
+
+ Multi-User To-Do List Application
+
+TaskFlow is a simple and professional multi-user To-Do List application that allows users to securely create accounts, manage their personal tasks, and store their data using Google Sheets as temporary cloud storage.
+
+Features
+
+* User Sign Up and Login
+* Secure password hashing
+* Personal task dashboard
+* Add new tasks
+* Edit existing tasks
+* Delete tasks
+* Mark tasks as completed
+* Task priority management
+* Search tasks
+* Filter tasks
+* User-specific task storage
+* Logout functionality
+* Responsive and professional UI
+* Google Sheets temporary data storage
+
+ Workflow
+
+User
+  ↓
+Sign Up / Login
+  ↓
+Authentication
+  ↓
+Personal Dashboard
+  ↓
+Create / Edit / Complete / Delete Tasks
+  ↓
+Flask Backend
+  ↓
+Google Sheets
+  ↓
+User-Specific Data
+
+
+
+Application Flow
+
+### 1. Sign Up
+
+The user creates an account using their name, email, and password.
+
+### 2. Login
+
+The system verifies the user's credentials and authenticates the user.
+
+### 3. Dashboard
+
+After login, the user is redirected to their personal task dashboard.
+
+### 4. Task Management
+
+The user can create, edit, delete, complete, and manage their tasks.
+
+### 5. Data Storage
+
+User information and tasks are stored in Google Sheets. Each user is identified using a unique User ID.
+
+### 6. User Data Isolation
+
+The backend ensures that users can access and manage only their own tasks.
+
+### 7. Logout
+
+The user can securely log out of the application.
+
+---
+
+Technology Stack
+
+Frontend
+
+* HTML5
+* CSS3
+* JavaScript
+
+Backend
+
+* Python
+* Flask
+* REST API
+
+Storage
+
+* Google Sheets API
+* Google Sheets
+
+Development & Version Control
+
+* Google AI Studio
+* GitHub
+
+Project Structure
+
+text
+TaskFlow/
+│
+├── app.py
+├── google_sheets.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+│
+├── templates/
+│   ├── login.html
+│   ├── signup.html
+│   └── dashboard.html
+│
+└── static/
+    ├── style.css
+    └── script.js
+
+
+Data Storage
+
+Users Sheet
+
+| User_ID | Full_Name | Email | Password_Hash | Created_At |
+| ------- | --------- | ----- | ------------- | ---------- |
+
+Tasks Sheet
+
+| Task_ID | User_ID | Title | Description | Priority | Status | Created_At | Updated_At |
+| ------- | ------- | ----- | ----------- | -------- | ------ | ---------- | ---------- |
+
+The `User_ID` connects each task to its owner.
+
+ Security
+
+* Passwords are securely hashed.
+* Plain-text passwords are not stored.
+* User authentication is required to access tasks.
+* Users can access only their own task data.
+* Sensitive credentials are stored using environment variables.
+* Google service-account credentials are not included in the repository.
+
+
+Google Sheets is currently used as temporary cloud storage for the project prototype.
+
+In the future, the storage layer can be replaced with a dedicated database such as:
+
+* MySQL
+* PostgreSQL
+* MongoDB
+* SQLite
+
+without significantly changing the overall application workflow.
+
+Project Goal
+
+The goal of TaskFlow is to provide a simple, secure, and user-friendly platform for managing personal tasks while demonstrating full-stack development, authentication, REST APIs, and cloud-based data storage.
